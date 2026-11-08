@@ -15,8 +15,8 @@ import datetime
 
 if TYPE_CHECKING:
     from ..models.device_features import DeviceFeatures
-    from ..models.device_physical_interfaces import DevicePhysicalInterfaces
     from ..models.device_uplink_interface_overview import DeviceUplinkInterfaceOverview
+    from ..models.device_physical_interfaces import DevicePhysicalInterfaces
 
 
 T = TypeVar("T", bound="AdoptedDeviceDetails")
@@ -63,10 +63,10 @@ class AdoptedDeviceDetails:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.device_features import DeviceFeatures
-        from ..models.device_physical_interfaces import DevicePhysicalInterfaces
         from ..models.device_uplink_interface_overview import (
             DeviceUplinkInterfaceOverview,
         )
+        from ..models.device_physical_interfaces import DevicePhysicalInterfaces
 
         id = str(self.id)
 
@@ -135,10 +135,10 @@ class AdoptedDeviceDetails:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.device_features import DeviceFeatures
-        from ..models.device_physical_interfaces import DevicePhysicalInterfaces
         from ..models.device_uplink_interface_overview import (
             DeviceUplinkInterfaceOverview,
         )
+        from ..models.device_physical_interfaces import DevicePhysicalInterfaces
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
