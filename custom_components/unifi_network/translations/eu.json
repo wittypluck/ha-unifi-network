@@ -1,0 +1,117 @@
+{
+  "title": "Unifi Network",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konektatu Unifi Network-era",
+        "description": "Idatzi Unifi Network APIaren kredentzialak",
+        "data": {
+          "base_url": "Oinarrizko URLa",
+          "api_key": "API gakoa",
+          "verify_ssl": "Egiaztatu SSL ziurtagiria"
+        },
+        "data_description": {
+          "base_url": "Network APIaren oinarrizko URLa (adib., https://192.168.1.1/proxy/network/integration)",
+          "api_key": "Zure Unifi Network API gakoa",
+          "verify_ssl": "Egiaztatu SSL ziurtagiria. Desgaitu aukera hau ziurtagiri autosinatuak erabiltzen badituzu edo probak egiteko."
+        }
+      },
+      "select_site": {
+        "title": "Hautatu gunea",
+        "description": "Aukeratu zein gune monitorizatu nahi duzun",
+        "data": {
+          "site_name": "Gunearen izena"
+        },
+        "data_description": {
+          "site_name": "Hautatu monitorizatu nahi duzun Unifi gunea"
+        }
+      },
+      "select_features": {
+        "title": "Hautatu eginbideak",
+        "description": "Aukeratu zein eginbide gaitu nahi dituzun",
+        "data": {
+          "enable_devices": "Unifi gailuen sentsoreak eta ekintzak",
+          "enable_clients": "Bezeroen jarraipena"
+        },
+        "data_description": {
+          "enable_devices": "Sentsoreak eta ekintzak sortzen ditu Unifi sareko gailuetarako (kommutadoreak, sarbide-puntuak, atebideak)",
+          "enable_clients": "Konektatutako bezeroen jarraipena egiten du (ordenagailuak, telefonoak, IoT gailuak)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ezin izan da Unifi Network APIarekin konektatu. Egiaztatu URLa eta API gakoa.",
+      "invalid_site": "Hautatutako gunea ez da baliozkoa.",
+      "no_features_selected": "Hautatu gaitzeko gutxienez eginbide bat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aukerako iragazkiak",
+        "description": "Ikusi APIaren dokumentazioa iragazkien sintaxia eta iragaz daitezkeen propietateak ezagutzeko",
+        "data": {
+          "devices_filter": "Gailuen iragazkia",
+          "clients_filter": "Bezeroen iragazkia"
+        },
+        "data_description": {
+          "devices_filter": "adib., and(not(ipAddress.eq('192.168.1.5')), not(ipAddress.eq('192.168.1.10'))) iragazkiak 192.168.1.5 eta 192.168.1.10 baztertzen ditu",
+          "clients_filter": "adib., macAddress.eq('00:1a:2b:3c:4d:5e') iragazkiak 00:1A:2B:3C:4D:5E soilik jarraitzen du"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "device_state": {
+        "name": "Egoera"
+      },
+      "uptime_sec": {
+        "name": "Funtzionamendu-denbora"
+      },
+      "load_average_1_min": {
+        "name": "Batez besteko karga (1 min)"
+      },
+      "load_average_5_min": {
+        "name": "Batez besteko karga (5 min)"
+      },
+      "load_average_15_min": {
+        "name": "Batez besteko karga (15 min)"
+      },
+      "cpu_utilization_pct": {
+        "name": "CPUaren erabilera"
+      },
+      "memory_utilization_pct": {
+        "name": "Memoriaren erabilera"
+      },
+      "uplink_rx_rate_bps": {
+        "name": "Goranzko loturaren RX abiadura"
+      },
+      "uplink_tx_rate_bps": {
+        "name": "Goranzko loturaren TX abiadura"
+      },
+      "tx_retries_pct": {
+        "name": "TX berrsaiakerak ({frequencyGHz} GHz)"
+      },
+      "port_state": {
+        "name": "{portIdx}. atakaren egoera"
+      },
+      "port_poe_state": {
+        "name": "{portIdx}. atakaren PoE egoera"
+      }
+    },
+    "button": {
+      "port_poe_power_cycle": {
+        "name": "{portIdx}. atakaren PoE elikadura itzali eta berriro piztu"
+      },
+      "device_restart": {
+        "name": "Berrabiarazi gailua"
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Firmware-eguneratzea"
+      }
+    }
+  }
+}
