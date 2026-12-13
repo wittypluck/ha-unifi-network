@@ -1,0 +1,117 @@
+{
+  "title": "Unifi Network",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar con Unifi Network",
+        "description": "Introduce tus credenciales de la API de Unifi Network",
+        "data": {
+          "base_url": "URL base",
+          "api_key": "Clave de API",
+          "verify_ssl": "Verificar el certificado SSL"
+        },
+        "data_description": {
+          "base_url": "URL base de la API de Network (p. ej., https://192.168.1.1/proxy/network/integration)",
+          "api_key": "Tu clave de API de Unifi Network",
+          "verify_ssl": "Verifica el certificado SSL. Desactívalo si usas certificados autofirmados o para hacer pruebas."
+        }
+      },
+      "select_site": {
+        "title": "Seleccionar sitio",
+        "description": "Elige qué sitio quieres supervisar",
+        "data": {
+          "site_name": "Nombre del sitio"
+        },
+        "data_description": {
+          "site_name": "Selecciona el sitio de Unifi que quieres supervisar"
+        }
+      },
+      "select_features": {
+        "title": "Seleccionar funciones",
+        "description": "Elige qué funciones quieres activar",
+        "data": {
+          "enable_devices": "Sensores y acciones de dispositivos Unifi",
+          "enable_clients": "Seguimiento de clientes"
+        },
+        "data_description": {
+          "enable_devices": "Crea sensores y acciones para los dispositivos de red Unifi (conmutadores, puntos de acceso, puertas de enlace)",
+          "enable_clients": "Hace un seguimiento de los clientes conectados (ordenadores, teléfonos, dispositivos IoT)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se ha podido conectar con la API de Unifi Network. Comprueba la URL y la clave de API.",
+      "invalid_site": "El sitio seleccionado no es válido.",
+      "no_features_selected": "Selecciona al menos una función para activarla."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Filtros opcionales",
+        "description": "Consulta la documentación de la API para conocer la sintaxis de los filtros y las propiedades filtrables",
+        "data": {
+          "devices_filter": "Filtro de dispositivos",
+          "clients_filter": "Filtro de clientes"
+        },
+        "data_description": {
+          "devices_filter": "p. ej., and(not(ipAddress.eq('192.168.1.5')), not(ipAddress.eq('192.168.1.10'))) ignora 192.168.1.5 y 192.168.1.10",
+          "clients_filter": "p. ej., macAddress.eq('00:1a:2b:3c:4d:5e') solo hace el seguimiento de 00:1A:2B:3C:4D:5E"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "device_state": {
+        "name": "Estado"
+      },
+      "uptime_sec": {
+        "name": "Tiempo de actividad"
+      },
+      "load_average_1_min": {
+        "name": "Carga media (1 min)"
+      },
+      "load_average_5_min": {
+        "name": "Carga media (5 min)"
+      },
+      "load_average_15_min": {
+        "name": "Carga media (15 min)"
+      },
+      "cpu_utilization_pct": {
+        "name": "Uso de CPU"
+      },
+      "memory_utilization_pct": {
+        "name": "Uso de memoria"
+      },
+      "uplink_rx_rate_bps": {
+        "name": "Tasa RX del enlace ascendente"
+      },
+      "uplink_tx_rate_bps": {
+        "name": "Tasa TX del enlace ascendente"
+      },
+      "tx_retries_pct": {
+        "name": "Reintentos TX en {frequencyGHz} GHz"
+      },
+      "port_state": {
+        "name": "Estado del puerto {portIdx}"
+      },
+      "port_poe_state": {
+        "name": "Estado PoE del puerto {portIdx}"
+      }
+    },
+    "button": {
+      "port_poe_power_cycle": {
+        "name": "Reiniciar la alimentación PoE del puerto {portIdx}"
+      },
+      "device_restart": {
+        "name": "Reiniciar dispositivo"
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Actualización de firmware"
+      }
+    }
+  }
+}
